@@ -98,7 +98,7 @@
         <p id="dashboardText" data-i18n="welcomeText"></p>
       </div>
       <div class="welcome-heading">
-    <span>Good morning, Asha</span>
+    
     <span class="welcome-heart">♡</span>
     </div>
 
@@ -123,13 +123,39 @@
           <p id="pregnancyStage"></p>
           <div class="progress" aria-label="Pregnancy progress"><span id="progressBar"></span></div>
         </article>
-        <article class="card doctor-card">
-          <h2 data-i18n="careContactTitle"></h2>
-          <div class="doctor-icon" aria-hidden="true">⚕</div>
-          <strong id="doctorDisplay"></strong>
-          <p id="doctorNumber"></p>
-          <button class="text-button" type="button" data-toast="appointmentToast" data-i18n="appointmentButton"></button>
-        </article>
+        
+
+
+        <!-- Saved Care Contacts -->
+<div id="careContactList"></div>
+
+<!-- Add New Contact -->
+<div class="add-contact-area">
+    <h3>Add Care Contact</h3>
+
+    <input
+        type="text"
+        id="newContactName"
+        placeholder="Enter person's name"
+    >
+
+    <input
+        type="tel"
+        id="newContactNumber"
+        placeholder="Enter phone number"
+    >
+
+    <button
+        type="button"
+        id="addContactButton"
+        class="primary-button">
+        Save Contact
+    </button>
+</div>
+
+
+
+
       </div>
 
       <h2 class="section-title" data-i18n="supportTitle"></h2>
@@ -180,6 +206,11 @@
     </section>
   </div>
 </div>
+<button type="button" id="listenGuideBtn">
+    🎙 Listen to Guide
+</button>
+
+
 
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="symptom-data.js"></script>

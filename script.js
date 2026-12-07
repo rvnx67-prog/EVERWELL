@@ -268,3 +268,107 @@ document.documentElement.dataset.theme = savedTheme;
 applyLang();
 const sessionPhone = store.get("ew_session", null);
 if (sessionPhone && users()[sessionPhone]) openDashboard(users()[sessionPhone]);
+
+// EMERGENCY HELP - CALL 112
+const emergencyButton = document.getElementById("emergencyButton");
+
+if (emergencyButton) {
+    emergencyButton.addEventListener("click", function () {
+        window.location.href = "tel:112";
+    });
+}
+
+// ===== CARE CONTACTS =====
+
+const contactNameInput = document.getElementById("newContactName");
+const contactNumberInput = document.getElementById("newContactNumber");
+const addContactButton = document.getElementById("addContactButton");
+const careContactList = document.getElementById("careContactList");
+
+let careContacts = JSON.parse(
+    localStorage.getItem("everwellCareContacts") || "[]"
+);
+
+function displayCareContacts() {
+    careContactList.innerHTML = "";
+
+    careContacts.forEach((contact, index) => {
+        const item = document.createElement("div");
+        item.className = "care-contact-item";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("strong");
+        name.textContent = "♡ " + contact.name;
+
+        const number = document.createElement("p");
+        number.textContent = contact.number;
+
+        const callButton = document.createElement("a");
+        callButton.href = "tel:" + contact.number;
+        callButton.textContent = "Call";
+        callButton.className = "text-button";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "✕";
+        deleteButton.className = "remove-contact";
+
+        deleteButton.addEventListener("click", function () {
+            careContacts.splice(index, 1);
+
+            localStorage.setItem(
+                "everwellCareContacts",
+                JSON.stringify(careContacts)
+            );
+
+            displayCareContacts();
+        });
+
+        details.append(name, number, callButton);
+        item.append(details, deleteButton);
+        careContactList.appendChild(item);
+    });
+}
+
+if (addContactButton) {
+    displayCareContacts();
+
+    addContactButton.addEventListener("click", function () {
+        const name = contactNameInput.value.trim();
+        const number = contactNumberInput.value.trim();
+
+        if (!name || !number) {
+            alert("Please enter both name and phone number.");
+            return;
+        }
+
+        if (!/^\+?[0-9\s()-]{7,20}$/.test(number)) {
+            alert("Please enter a valid phone number.");
+            return;
+        }
+
+        careContacts.push({ name, number });
+
+        localStorage.setItem(
+            "everwellCareContacts",
+            JSON.stringify(careContacts)
+        );
+
+        contactNameInput.value = "";
+        contactNumberInput.value = "";
+
+        displayCareContacts();
+
+        alert("Care contact saved successfully!");
+    });
+}
+
+// OPEN GOOGLE ASSISTANT
+const listenGuideBtn = document.getElementById("listenGuideBtn");
+
+if (listenGuideBtn) {
+    listenGuideBtn.addEventListener("click", function () {
+        window.location.href = "https://assistant.google.com";
+    });
+}
