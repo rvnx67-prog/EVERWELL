@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Everwell maternal care support prototype" />
+  <title>Everwell — Maternal Care Support</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- LOGIN / REGISTER -->
+<main id="authPage" class="auth-page">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Everwell home"><span class="logo" aria-hidden="true">♥</span><span>Everwell</span></a>
+    <div class="topbar-actions">
+      <p class="tagline" data-i18n="tagline"></p>
+      <select class="language-select" data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option></select>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+
+  <section class="auth-layout">
+    <div class="hero">
+      <p class="eyebrow" data-i18n="heroEyebrow"></p>
+      <h1 data-i18n-html="heroTitle"></h1>
+      <p class="hero-copy" data-i18n="heroCopy"></p>
+      <div class="pill-row">
+        <span class="pill" data-i18n="pillLanguage"></span>
+        <span class="pill" data-i18n="pillVoice"></span>
+        <span class="pill" data-i18n="pillPrivacy"></span>
+      </div>
+    </div>
+
+    <section class="form-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-mode="login" data-i18n="signIn"></button>
+        <button class="tab" type="button" data-mode="register" data-i18n="register"></button>
+      </div>
+      <h2 id="formTitle"></h2>
+      <p id="formText"></p>
+
+      <form id="accountForm" novalidate>
+        <div id="registerFields" hidden>
+          <div class="field"><label for="fullName" data-i18n="fullNameLabel"></label>
+            <input id="fullName" autocomplete="name" data-i18n-placeholder="fullNamePh" /></div>
+          <div class="field"><label for="address" data-i18n="addressLabel"></label>
+            <input id="address" autocomplete="street-address" data-i18n-placeholder="addressPh" /></div>
+          <div class="field"><label for="doctorName" data-i18n="doctorNameLabel"></label>
+            <input id="doctorName" data-i18n-placeholder="doctorNamePh" /></div>
+          <div class="field"><label for="doctorPhone" data-i18n="doctorPhoneLabel"></label>
+            <input id="doctorPhone" type="tel" inputmode="numeric" maxlength="10" data-i18n-placeholder="phonePh" /></div>
+          <div class="field"><label for="pregnancyWeek" data-i18n="pregnancyWeekLabel"></label>
+            <input id="pregnancyWeek" type="number" min="1" max="42" inputmode="numeric" data-i18n-placeholder="weekPh" /></div>
+        </div>
+
+        <div class="field"><label for="phone" data-i18n="phoneLabel"></label>
+          <input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" data-i18n-placeholder="phonePh" /></div>
+        <div class="field"><label for="password" data-i18n="passwordLabel"></label>
+          <input id="password" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="current-password" placeholder="••••" /></div>
+
+        <p id="formError" class="form-error" role="alert" hidden></p>
+        <button class="primary-button" id="submitButton" type="submit"></button>
+      </form>
+
+      <button class="sample-button" id="sampleDashboard" type="button" data-i18n="sampleDashboard"></button>
+      <p class="prototype-note" data-i18n="prototypeNote"></p>
+    </section>
+  </section>
+</main>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="app" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true">♥</span><span>Everwell</span></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-item active" type="button" data-view="home"><span aria-hidden="true">⌂</span><span data-i18n="navHome"></span></button>
+      <button class="nav-item" type="button" data-view="wallet"><span aria-hidden="true">₹</span><span data-i18n="navWallet"></span></button>
+      <button class="nav-item" type="button" data-view="quiz"><span aria-hidden="true">?</span><span data-i18n="navQuiz"></span></button>
+      <button class="nav-item" type="button" data-view="settings"><span aria-hidden="true">⚙</span><span data-i18n="navSettings"></span></button>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="dashboard-header">
+      <span class="eyebrow" data-i18n="careSpace"></span>
+      <div class="dashboard-actions">
+        <select class="language-select" data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option></select>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="profile-button" id="logoutButton" type="button" data-i18n="logout"></button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="view" id="view-home">
+      <div class="welcome">
+        <h1 id="dashboardName"></h1>
+        <p id="dashboardText" data-i18n="welcomeText"></p>
+      </div>
+      <div class="welcome-heading">
+    <span>Good morning, Asha</span>
+    <span class="welcome-heart">♡</span>
+    </div>
+
+      <section class="name-card" aria-label="Baby name suggestion">
+        <p class="name-title" data-i18n="namesTitle"></p>
+        <div class="name-row">
+          <div class="name boy"><small data-i18n="ifBoy"></small><strong id="boyName"></strong></div>
+          <div class="name girl"><small data-i18n="ifGirl"></small><strong id="girlName"></strong></div>
+        </div>
+        <p class="name-note" data-i18n="namesNote"></p>
+      </section>
+
+      <section class="emergency-banner">
+        <div><strong data-i18n="emergencyTitle"></strong><p data-i18n="emergencyCopy"></p></div>
+        <button class="emergency-button" id="emergencyButton" type="button" data-i18n="emergencyButton"></button>
+      </section>
+
+      <div class="card-grid">
+        <article class="card week-card">
+          <h2 data-i18n="journeyTitle"></h2>
+          <p class="week-number"><span id="weekNumber">24</span> <small data-i18n="weeks"></small></p>
+          <p id="pregnancyStage"></p>
+          <div class="progress" aria-label="Pregnancy progress"><span id="progressBar"></span></div>
+        </article>
+        <article class="card doctor-card">
+          <h2 data-i18n="careContactTitle"></h2>
+          <div class="doctor-icon" aria-hidden="true">⚕</div>
+          <strong id="doctorDisplay"></strong>
+          <p id="doctorNumber"></p>
+          <button class="text-button" type="button" data-toast="appointmentToast" data-i18n="appointmentButton"></button>
+        </article>
+      </div>
+
+      <h2 class="section-title" data-i18n="supportTitle"></h2>
+      <div class="quick-actions">
+        <button class="quick-card" type="button" data-view-open="symptoms"><span class="quick-icon" aria-hidden="true">♡</span><span class="quick-content"><strong data-i18n="symptomTitle"></strong><small data-i18n="symptomCopy"></small></span></button>
+        <button class="quick-card" type="button" data-toast="nearbyToast"><span class="quick-icon green" aria-hidden="true">⌖</span><span class="quick-content"><strong data-i18n="nearbyTitle"></strong><small data-i18n="nearbyCopy"></small></span></button>
+        <button class="quick-card" type="button" data-toast="voiceToast"><span class="quick-icon blue" aria-hidden="true">◖</span><span class="quick-content"><strong data-i18n="voiceTitle"></strong><small data-i18n="voiceCopy"></small></span></button>
+      </div>
+      <p class="footer-note" data-i18n="footerNote"></p>
+    </section>
+
+    <!-- SYMPTOM CHECKER (filled by symptom-checker.js) -->
+    <section class="view" id="view-symptoms" hidden></section>
+
+    <!-- WALLET -->
+    <section class="view" id="view-wallet" hidden>
+      <h1 data-i18n="navWallet"></h1>
+      <article class="card wallet-card">
+        <p data-i18n="balance"></p>
+        <p class="balance">₹<span id="balance">0</span></p>
+        <div class="wallet-actions">
+          <button class="primary-button small" type="button" data-add="100">+ ₹100</button>
+          <button class="primary-button small" type="button" data-add="500">+ ₹500</button>
+          <button class="ghost-button" type="button" data-spend="150" data-i18n="payCheckup"></button>
+        </div>
+      </article>
+      <h2 class="section-title" data-i18n="history"></h2>
+      <ul class="tx-list" id="txList"></ul>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="view-quiz" hidden>
+      <h1 data-i18n="navQuiz"></h1>
+      <article class="card" id="quizCard"></article>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings" hidden>
+      <h1 data-i18n="navSettings"></h1>
+      <article class="card settings-card">
+        <div class="setting"><span data-i18n="languageSetting"></span>
+          <select class="language-select" data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option></select></div>
+        <div class="setting"><span data-i18n="themeSetting"></span>
+          <button class="theme-toggle wide" type="button" data-theme-toggle></button></div>
+        <div class="setting"><span data-i18n="accountSetting"></span><strong id="settingsPhone"></strong></div>
+        <div class="setting"><button class="ghost-button" id="logoutButton2" type="button" data-i18n="logout"></button></div>
+      </article>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="symptom-data.js"></script>
+<script src="symptom-checker.js"></script>
+<script src="script.js"></script>
+<script src="frontent-api.js"></script>
+</body>
+</html>
