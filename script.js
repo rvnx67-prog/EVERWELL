@@ -364,11 +364,36 @@ if (addContactButton) {
     });
 }
 
-// OPEN GOOGLE ASSISTANT
-const listenGuideBtn = document.getElementById("listenGuideBtn");
+const address = document.querySelector("#address").value.trim();
 
-if (listenGuideBtn) {
-    listenGuideBtn.addEventListener("click", function () {
-        window.location.href = "https://assistant.google.com";
-    });
-}
+localStorage.setItem("everwellAddress", address);
+
+// FIND NEARBY CARE BUTTON
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const nearbyButton = document.getElementById("nearbyCareBtn");
+
+    if (nearbyButton) {
+        nearbyButton.addEventListener("click", function () {
+
+            const city = localStorage.getItem("everwellAddress");
+
+            if (!city || !city.trim()) {
+                alert("City not found. Please register again.");
+                return;
+            }
+
+            const searchQuery =
+                "Maternity hospitals and pregnancy care clinics near " + city;
+
+            const mapsURL =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(searchQuery);
+
+            window.open(mapsURL, "_blank");
+
+        });
+    }
+
+});
